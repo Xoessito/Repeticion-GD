@@ -2,6 +2,7 @@
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/loader/SettingV3.hpp>
+#include <asp/fs/std.hpp>
 #include <fstream>
 
 using namespace geode::prelude;
@@ -18,7 +19,7 @@ static void notify(char const* text) {
 }
 
 static std::filesystem::path replayPath(PlayLayer* pl) {
-    return Mod::get()->getSaveDir() / fmt::format("nivel-{}.txt", pl->m_level->m_levelID.value());
+    return (Mod::get()->getSaveDir() / fmt::format("nivel-{}.txt", pl->m_level->m_levelID.value())).toStdPath();
 }
 
 static void startReplay(PlayLayer* pl, std::vector<Input> inputs) {
@@ -65,11 +66,11 @@ class $modify(GJBaseGameLayer) {
 };
 
 class $modify(PlayLayer) {
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
         current.clear();
         last.clear();
         replaying = false;
-        return PlayLayer::init(level, useReplay, dontCreateObjects);
+        return PlayLayer::init(level, dontCreateObjects);
     }
 
     void resetLevel() {
