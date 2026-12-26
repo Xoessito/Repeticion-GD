@@ -19,7 +19,7 @@ static void notify(char const* text) {
 }
 
 static std::filesystem::path replayPath(PlayLayer* pl) {
-    return (Mod::get()->getSaveDir() / fmt::format("nivel-{}.txt", pl->m_level->m_levelID.value())).toStdPath();
+    return (Mod::get()->getSaveDir() / fmt::format("nivel-{}.txt", pl->m_level->m_levelID.value())).toStdPath().unwrapOrDefault();
 }
 
 static void startReplay(PlayLayer* pl, std::vector<Input> inputs) {
