@@ -1,0 +1,14 @@
+{
+    "geode": "6.2.0",
+    "gd": { "win": "2.2091" },
+    "version": "v1.0.0",
+    "id": "tuname.ultimo-intento",
+    "name": "Ultimo Intento",
+    "developer": "TuName",
+    "description": "Repite los clicks de tu ultimo intento",
+    "settings": {
+        "tecla-repetir": { "type": "keybind", "name": "Ver / parar repeticion", "default": "F6" },
+        "tecla-guardar": { "type": "keybind", "name": "Guardar repeticion", "default": "F7" },
+        "tecla-cargar": { "type": "keybind", "name": "Ver repeticion guardada", "default": "F8" }
+    }
+}
